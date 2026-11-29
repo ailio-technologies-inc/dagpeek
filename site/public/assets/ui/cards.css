@@ -278,8 +278,8 @@
 .plan__list li { display: flex; gap: 10px; }
 .plan__list li::before {
   content: ""; flex: none; width: 16px; height: 16px; margin-top: 4px; background: var(--ink); opacity: 0.85;
-  -webkit-mask: url("/assets/svg/44fb6ed916.svg") center / 16px no-repeat;
-          mask: url("/assets/svg/44fb6ed916.svg") center / 16px no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.4 2.8 2.8 6.2-6.4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.4 2.8 2.8 6.2-6.4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
 }
 /* the featured plan: the same --card fill as its neighbours and a quiet accent hairline, its one accent
    touch (so the badge is quiet ink). On hover or focus a light runs once round the edge: an edge-glow
