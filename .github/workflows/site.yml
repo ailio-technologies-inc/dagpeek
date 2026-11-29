@@ -57,10 +57,12 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
+          set -o pipefail
           ALIAS=$(printf '%s' "$BRANCH" | tr 'A-Z' 'a-z' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//' | cut -c1-30 | sed -E 's/-+$//')
           npx -y wrangler@4 versions upload --preview-alias "$ALIAS" --message "$BRANCH ${GITHUB_SHA::7}" 2>&1 | tee upload.log
           ALIAS_URL=$(grep -i 'alias url' upload.log | grep -oE 'https://[^ ]+' | head -1)
           VERSION_URL=$(grep -i 'preview url' upload.log | grep -vi alias | grep -oE 'https://[^ ]+' | head -1)
+          if [ -z "$ALIAS_URL$VERSION_URL" ]; then echo "::error::wrangler printed no preview URL"; exit 1; fi
           echo "url=${ALIAS_URL:-$VERSION_URL}" >> "$GITHUB_OUTPUT"
           echo "version_url=$VERSION_URL" >> "$GITHUB_OUTPUT"
           echo "### Site preview: ${ALIAS_URL:-$VERSION_URL}" >> "$GITHUB_STEP_SUMMARY"
