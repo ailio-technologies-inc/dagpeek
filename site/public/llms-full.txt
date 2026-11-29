@@ -1,0 +1,84 @@
+# Dagpeek
+
+> Dagpeek is a free menu bar and tray app for Mac and Windows that shows what a Dagu workflow server is running, what's queued and what failed, across one Dagu server or several. It can stop, retry or dequeue runs (each asks to confirm), and it installs a `dagpeek` command that uses the same servers.
+
+Dagpeek is made by Ailio Technologies Inc. (https://ailio.ca) and is open source under MIT. It is an independent app, not affiliated with the Dagu project. It needs macOS 13 or later, or Windows 10 or 11.
+
+## Set up for a user (agents: start here)
+
+1. Install the app.
+   - macOS: if `brew` is available, run `brew install --cask ailio-technologies-inc/tap/dagpeek`. If it is missing, do not install Homebrew; download the app from https://github.com/ailio-technologies-inc/dagpeek/releases/latest/download/Dagpeek-mac.dmg, open it and drag Dagpeek to Applications.
+   - Windows: download https://github.com/ailio-technologies-inc/dagpeek/releases/latest/download/Dagpeek-windows-setup.exe and run it. The installer isn't signed yet, so SmartScreen may warn: choose More info, then Run anyway. Tell the user before they see it.
+2. Ask the user for their Dagu server's URL (for example `http://dagu.local:8080`) and whether it needs a sign-in. The user adds it from the menu bar icon; Dagpeek keeps a password or token in the Keychain. Never ask the user to paste a token into the chat.
+3. Check it from a terminal: `dagpeek status` (or `dagpeek status --json`), `dagpeek runs`, `dagpeek watch <dag>`.
+
+## Privacy and control
+
+Dagpeek talks to the servers the user adds, its update feed, and Google Analytics for one anonymous count a day (a random install id, the app version and the OS; never servers, DAGs or runs). The count can be turned off in Settings, and so can the stop, retry and dequeue actions. There is no account.
+
+## Links
+
+- [Home](https://dagpeek.ailio.dev/): what it does and how to install it
+- [Terms](https://dagpeek.ailio.dev/terms) and [Privacy](https://dagpeek.ailio.dev/privacy)
+- [Source and README](https://github.com/ailio-technologies-inc/dagpeek): MIT licensed
+- [Releases](https://github.com/ailio-technologies-inc/dagpeek/releases)
+- [Full text for agents](https://dagpeek.ailio.dev/llms-full.txt): this file and the README
+
+## Other Ailio tools
+
+- [ailio.dev](https://ailio.dev/llms.txt): every open-source tool from Ailio (agentferry, gitgate, Dagpeek, Tailfuse, paddock)
+
+
+---
+
+<!-- README.md -->
+
+# Dagpeek
+
+See what your [Dagu](https://dagu.sh) server is doing without opening Dagu. A free menu bar and tray app for Mac and Windows, by [Ailio](https://ailio.ca).
+
+It shows what's running, what's queued, what failed since you last looked, and how far each run has got, across one Dagu server or all of them.
+
+![The Dagpeek popover](docs/screenshot.png)
+
+## Install
+
+```sh
+brew install --cask ailio-technologies-inc/tap/dagpeek
+```
+
+Or download it from [dagpeek.ailio.dev](https://dagpeek.ailio.dev). It needs macOS 13 or later, or Windows 10 or 11.
+
+The Windows installer isn't signed yet, so SmartScreen may warn about an unknown publisher. Choose More info, then Run anyway.
+
+## Use it
+
+Click the menu bar icon and add your server's URL. If your server needs a sign-in, Dagpeek keeps the password or token in your Keychain.
+
+The app also installs a command that uses the same servers:
+
+```sh
+dagpeek status [--json]
+dagpeek runs
+dagpeek watch <dag>
+```
+
+## Privacy and control
+
+Dagpeek talks to the servers you add, its update feed, and Google Analytics for one anonymous count a day: a random install id, the app version and the OS. It never includes your servers, DAGs or runs. Turn it off in Settings. There's no account.
+
+You can stop, retry or dequeue runs from the popover. Each one asks you to confirm, and you can turn actions off in Settings.
+
+## Build it
+
+You need Rust, Node and pnpm.
+
+```sh
+pnpm install
+cargo test --workspace
+pnpm tauri dev
+```
+
+## License
+
+MIT. Dagpeek is an independent app and isn't affiliated with the Dagu project.
