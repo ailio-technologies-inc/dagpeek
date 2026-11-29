@@ -1,4 +1,4 @@
-// The www redirect, the consent answer, the release line, the not-found status, and static assets.
+// The move to dagpeek.ailio.dev, the www redirect, the consent answer, the release line, the not-found status, and static assets.
 //
 // Consent is the same model as Ailio's other sites: analytics is opt-out, except that Quebec
 // (Law 25) waits for "Allow". The question shows only to a reader who has never answered.
@@ -110,9 +110,20 @@ async function notFoundPage(request, env) {
   return new Response(page.body, { status: 404, headers: page.headers });
 }
 
+// The site lives at dagpeek.ailio.dev (every Ailio open-source project is <project>.ailio.dev).
+// dagpeek.com and www send readers there with a 302 for now (a 301 can come once it has settled),
+// except the paths machines ask for, which keep answering on dagpeek.com unchanged.
+export const SITE = 'https://dagpeek.ailio.dev';
+const OLD_HOSTS = new Set(['dagpeek.com', 'www.dagpeek.com']);
+const MACHINE_PATHS = new Set(['/data/consent', '/robots.txt']);
+const isMachinePath = (pathname) => MACHINE_PATHS.has(pathname) || pathname.startsWith('/.well-known/');
+
 export default {
   fetch(request, env) {
     const url = new URL(request.url);
+    if (OLD_HOSTS.has(url.hostname) && (request.method === 'GET' || request.method === 'HEAD') && !isMachinePath(url.pathname)) {
+      return Response.redirect(`${SITE}${url.pathname}${url.search}`, 302);
+    }
     if (url.hostname === 'www.dagpeek.com') {
       url.hostname = 'dagpeek.com';
       return Response.redirect(url.toString(), 301);

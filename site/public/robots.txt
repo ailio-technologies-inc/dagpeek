@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dagpeek.com/sitemap.xml
+Sitemap: https://dagpeek.ailio.dev/sitemap.xml
