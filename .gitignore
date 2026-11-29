@@ -5,3 +5,4 @@ dist/
 .wrangler/
 *.tfplan
 src-tauri/gen/
+.taste-skill/
