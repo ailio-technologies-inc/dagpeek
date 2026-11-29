@@ -5,7 +5,7 @@ cask "dagpeek" do
   url "https://github.com/ailio-technologies-inc/dagpeek/releases/download/v#{version}/Dagpeek-mac.dmg"
   name "Dagpeek"
   desc "Menu bar app for watching Dagu runs"
-  homepage "https://dagpeek.com/"
+  homepage "https://dagpeek.ailio.dev/"
 
   livecheck do
     url :url

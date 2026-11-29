@@ -12,7 +12,7 @@ It shows what's running, what's queued, what failed since you last looked, and h
 brew install --cask ailio-technologies-inc/tap/dagpeek
 ```
 
-Or download it from [dagpeek.com](https://dagpeek.com). It needs macOS 13 or later, or Windows 10 or 11.
+Or download it from [dagpeek.ailio.dev](https://dagpeek.ailio.dev). It needs macOS 13 or later, or Windows 10 or 11.
 
 The Windows installer isn't signed yet, so SmartScreen may warn about an unknown publisher. Choose More info, then Run anyway.
 
