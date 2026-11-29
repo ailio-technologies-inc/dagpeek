@@ -28,7 +28,10 @@ async function consentRoute(request) {
   if (request.method !== 'GET') return new Response(null, { status: 405, headers: { allow: 'GET, POST' } });
   const consent = readConsent(request.headers.get('cookie'));
   const quebec = request.cf?.country?.toUpperCase() === 'CA' && request.cf?.regionCode?.toUpperCase() === 'QC';
-  const analytics = consent === 'granted' || (consent === 'pending' && !quebec);
+  // Our own automated browsers (a headless Chrome, our end-to-end runner) are never counted. Decided here, from the request,
+  // so the page's script reads no user agent (owner, 2026-11-29).
+  const automated = /HeadlessChrome|AilioE2E\/1/.test(request.headers.get('user-agent') ?? '');
+  const analytics = !automated && (consent === 'granted' || (consent === 'pending' && !quebec));
   return new Response(JSON.stringify({ consent, analytics, banner: consent === 'pending' }), { headers: NO_STORE });
 }
 

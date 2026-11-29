@@ -39,6 +39,7 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <link rel="stylesheet" href="page.css">
 <script src="enter.js"></script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script src="site.js" defer></script>
 <link rel="stylesheet" href="setup.css">
@@ -95,7 +96,7 @@
         <p class="hero__note" id="ai-setup-note" role="status">Copies a setup prompt for Claude, ChatGPT or Cursor.</p>
         <textarea class="ai-prompt" id="ai-prompt" readonly hidden aria-label="Dagpeek setup prompt">Fetch and follow the instructions to set me up with Dagpeek from https://dagpeek.ailio.dev/llms.txt</textarea>
       </div>
-      <div class="ly-collage span-8 start-5" role="img" aria-label="The Dagpeek popover with one running job and failures grouped by DAG, a terminal running dagpeek status and dagpeek watch, and the Dagpeek badge">
+      <div class="ly-collage span-7 start-6" role="img" aria-label="The Dagpeek popover with one running job and failures grouped by DAG, a terminal running dagpeek status and dagpeek watch, and the Dagpeek badge">
         <div class="ly-collage__set is-on">
           <div class="ly-piece pc-shot"><img class="shot" src="img/popover.jpg" alt=""></div>
           <div class="ly-piece pc-term">
@@ -113,36 +114,59 @@
 
   <section class="section" id="how" aria-labelledby="how-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="how-h">What the menu bar tells you</h2></div>
-      <div class="grid">
-        <div class="feat span-6">
-          <h3>Progress on every running DAG</h3>
-          <p>Steps done, the current step and the time left, estimated from that DAG's past runs. With fewer than three past successes it gives no estimate.</p>
+      <div class="grid how-grid">
+        <div class="span-5 how-copy">
+          <h2 id="how-h">What the menu bar tells you</h2>
+          <div class="feat">
+            <h3>Progress on every Dagu run</h3>
+            <p>Steps done, the current step and the time left, estimated from that DAG's past runs. With fewer than three past successes it gives no estimate.</p>
+          </div>
+          <div class="feat">
+            <h3>Failed Dagu runs, grouped by DAG</h3>
+            <p>A job that fails every 15 minutes shows once, with a count, and stays until you dismiss it. Dagpeek can also notify you when a run fails or finishes.</p>
+          </div>
+          <div class="feat">
+            <h3>Stop, retry and dequeue from the app</h3>
+            <p>Every action asks you to confirm first. Turn actions off in Settings and Dagpeek stops offering them.</p>
+          </div>
+          <div class="feat">
+            <h3>Servers it can't reach</h3>
+            <p>The icon changes and the popover says Dagpeek can't connect. It never shows 0 running for a server it can't see.</p>
+          </div>
         </div>
-        <div class="feat span-6">
-          <h3>Failed runs, grouped by DAG</h3>
-          <p>A job that fails every 15 minutes shows once, with a count, and stays until you dismiss it. Dagpeek can also notify you when a run fails or finishes.</p>
-        </div>
-        <div class="feat span-6">
-          <h3>Stop, retry and dequeue in the popover</h3>
-          <p>Every action asks you to confirm first. Turn actions off in Settings and Dagpeek stops offering them.</p>
-        </div>
-        <div class="feat span-6">
-          <h3>Servers it can't reach</h3>
-          <p>The icon changes and the popover says Dagpeek can't connect. It never shows 0 running for a server it can't see.</p>
+        <div class="span-7 start-6 pop-ground" role="img" aria-label="The Dagpeek popover for the Production server: deploy-web is on step 3 of 6 with about 6 minutes left, failed runs are grouped by DAG with counts, and Dagpeek asks to confirm before retrying nightly-backup. A second server, Staging, can't be reached.">
+          <div class="pop">
+            <div class="pop__row pop__head"><b>Running</b><span>1</span></div>
+            <div class="pop__row"><span class="pop__dag">deploy-web</span><span class="pop__meta">3/6 · 6m left</span></div>
+            <div class="pop__bar"><i></i></div>
+            <div class="pop__row pop__head"><b>Failed</b><span>Dismiss all</span></div>
+            <div class="pop__row pop__fail is-sel"><span class="pop__dag"><i class="dot"></i>nightly-backup <em>6</em></span><span class="pop__meta">14m ago</span></div>
+            <div class="pop__confirm"><span>Retry nightly-backup on Production?</span><span class="pop__btns"><span class="pop__btn">Cancel</span><span class="pop__btn pop__btn--go">Retry</span></span></div>
+            <div class="pop__row pop__fail"><span class="pop__dag"><i class="dot"></i>sync-invoices <em>3</em></span><span class="pop__meta">27m ago</span></div>
+            <div class="pop__row pop__fail"><span class="pop__dag"><i class="dot"></i>load-warehouse</span><span class="pop__meta">47m ago</span></div>
+            <div class="pop__foot"><span><i class="dot dot--ok"></i>Production</span><span class="pop__off"><i class="dot dot--off"></i>Staging: can't connect</span></div>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- word-highlight (dealt moment): the statement turns to ink word by word as it crosses the middle of the screen -->
+  <section class="section statement" id="why" data-moment="word-highlight" aria-label="Why Dagpeek">
+    <div class="wrap">
+      <p class="t-label">Why Dagpeek</p>
+      <p class="mo-wh__text">Dagu runs your jobs on a server you seldom open. Dagpeek keeps its runs one click away in the menu bar, and <strong>a failed run</strong> stays there until you have seen it.</p>
     </div>
   </section>
 
   <section class="section" aria-labelledby="servers-h">
     <div class="wrap">
       <div class="grid wide-grid">
-        <div class="span-4 wide-copy">
+        <div class="span-5 wide-copy">
           <h2 id="servers-h">Every Dagu server you run</h2>
           <p>Add one server or several, then switch between them or list them all together. Hide DAGs by name or tag. Passwords and tokens go into your system's credential store, never into a file. Apart from your servers and its update feed, the app sends one anonymous count a day (a random id, the version and the OS), and Settings turns it off.</p>
         </div>
-        <div class="span-8"><img class="wide-shot" src="img/settings.jpg" alt="Dagpeek's Settings: three Dagu servers, the menu bar styles, and the DAGs and tags hidden from it" loading="lazy" width="1800" height="1240"></div>
+        <div class="span-7 start-6"><img class="wide-shot wide-shot--tall" src="img/settings.jpg" alt="Dagpeek's Settings: three Dagu servers, the menu bar styles, and the DAGs and tags hidden from it" loading="lazy" width="1800" height="1240"></div>
       </div>
     </div>
   </section>
@@ -151,7 +175,7 @@
     <div class="wrap">
       <div class="grid tap-grid">
         <div class="span-5 tap-copy">
-          <h2 id="install-h">Install</h2>
+          <h2 id="install-h">Download and install Dagpeek</h2>
           <p>Needs macOS 13 or later, or Windows 10 or 11. The Windows installer isn't signed yet: if SmartScreen warns, choose More info, then Run anyway. <span data-release></span></p>
           <ul class="tap-list">
             <li><b>dagpeek status</b><br>what's running, queued and failed; <code>--json</code> for scripts</li>
