@@ -91,7 +91,7 @@ jobs:
           gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
             || gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
               --title "Dagpeek ${GITHUB_REF_NAME#v}" \
-              --notes "Download the app from https://dagpeek.com or install it with Homebrew."
+              --notes "Download the app from https://dagpeek.ailio.dev or install it with Homebrew."
       - name: Upload the unsigned app
         if: startsWith(github.ref, 'refs/tags/')
         env:
@@ -150,7 +150,7 @@ jobs:
           gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
             || gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
               --title "Dagpeek ${GITHUB_REF_NAME#v}" \
-              --notes "Download the app from https://dagpeek.com or install it with Homebrew."
+              --notes "Download the app from https://dagpeek.ailio.dev or install it with Homebrew."
       - name: Upload the installer
         if: startsWith(github.ref, 'refs/tags/')
         env:

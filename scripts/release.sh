@@ -123,7 +123,7 @@ publish() {
   # The Actions workflow may have made the release already, from the same tag push.
   gh release view "v$VERSION" --repo "$REPO" >/dev/null 2>&1 \
     || gh release create "v$VERSION" --repo "$REPO" --title "Dagpeek $VERSION" \
-      --notes "Download the app from https://dagpeek.com or install it with Homebrew." \
+      --notes "Download the app from https://dagpeek.ailio.dev or install it with Homebrew." \
     || fail "could not create the GitHub release"
   gh release upload "v$VERSION" --repo "$REPO" --clobber "$OUT"/* || fail "could not upload the release assets"
 }

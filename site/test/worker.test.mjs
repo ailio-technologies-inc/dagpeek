@@ -63,7 +63,7 @@ test('dagpeek.ailio.dev serves the pages itself', async () => {
 test('the pages, sitemap and robots.txt name dagpeek.ailio.dev, never dagpeek.com', () => {
   for (const name of ['index.html', 'terms.html', 'privacy.html', 'sitemap.xml', 'robots.txt', 'llms.txt']) {
     const text = readFileSync(new URL(name, PUBLIC), 'utf8');
-    assert.doesNotMatch(text, /https:\/\/(www\.)?dagpeek\.com/, name);
+    assert.doesNotMatch(text, /(?<!@)\bdagpeek\.com\b/, name);
   }
   assert.match(readFileSync(new URL('robots.txt', PUBLIC), 'utf8'), /^Sitemap: https:\/\/dagpeek\.ailio\.dev\/sitemap\.xml$/m);
 });
