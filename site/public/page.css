@@ -26,10 +26,10 @@
   .pc-badge small { display: block; font: 400 12px/1.3 var(--font-text); color: #6b6b6b; }
   @media (min-width: 640px) { .ly-collage .ly-piece.pc-term { font-size: 14px; padding: 22px 24px; } }
   @media (max-width: 639px) { .ly-collage .ly-piece.pc-term { font-size: 10px; padding: 12px; } .ly-collage .ly-piece.pc-badge { display: none; } }
-  .hero--triptych .hero__grid { align-items: center; }
-  .hero--triptych .hero-copy { grid-column: 1 / span 4; grid-row: 1; align-self: center; }
+  .hero--triptych .hero__grid { align-items: start; align-content: center; }
+  .hero--triptych .hero__grid > .hero-copy:first-child { grid-column: 1 / span 4; grid-row: 1; align-self: start; }
   .hero--triptych .hero-copy .btn-row { margin-top: 32px; }
-  .hero--triptych .ly-collage { grid-column: 5 / span 8; grid-row: 1; height: min(640px, 72vh); align-self: center; }
+  .hero--triptych .ly-collage { grid-column: 6 / span 7; grid-row: 1; height: min(640px, 72vh); align-self: start; }
   .hero h1 .hl { color: var(--p-accent); }
   @media (max-width: 1023px) { .hero--triptych .hero-copy, .hero--triptych .ly-collage { grid-column: 1 / -1; grid-row: auto; } .hero--triptych .ly-collage { height: 440px; width: 100%; } }
   @media (max-width: 639px) { .hero--triptych .ly-collage { height: 320px; } .nav__actions .btn { display: none; } }
@@ -41,14 +41,14 @@
   /* features */
   .feat { display: grid; gap: 10px; padding-top: 18px; border-top: 1px solid #e6e6e6; }
   .feat h3 { margin: 0; }
-  .feat p { margin: 0; color: var(--p-muted); max-width: 46ch; }
+  .feat p { margin: 0; color: #3b3b3b; max-width: 46ch; }
   .feat code, .wide-copy code { font: 400 .92em var(--font-mono); color: var(--p-ink); }
   .wide-shot { border: 1px solid #e6e6e6; box-shadow: 0 30px 60px rgba(17,17,17,.10); width: 100%; height: auto; display: block; }
-  .wide-copy p { color: var(--p-muted); max-width: 52ch; }
-  .wide-grid { align-items: center; row-gap: 32px; }
+  .wide-copy p { color: #3b3b3b; max-width: 52ch; }
+  .wide-grid { align-items: start; row-gap: 32px; }
   @media (max-width: 1023px) { .wide-grid > * { grid-column: 1 / -1; } }
   /* install */
-  .tap-grid { align-items: center; }
+  .tap-grid { align-items: start; }
   .tap-copy h2 { margin-bottom: 20px; }
   .tap-copy p { color: #c4c4c4; max-width: 42ch; }
   .tap-copy code { font: 400 .92em var(--font-mono); color: var(--p-inv-ink); }
@@ -71,7 +71,7 @@
 /* ---- Dagpeek ---- */
 /* the collage pieces' places (paddock sets them inline) */
 .ly-collage .ly-piece.pc-shot { left: 0%; top: 0%; width: 72%; height: 79%; }
-.ly-collage .ly-piece.pc-term { left: 44%; top: 60%; width: 54%; }
+.ly-collage .ly-piece.pc-term { left: 24%; top: 60%; width: 76%; }
 .ly-collage .ly-piece.pc-badge { left: 4%; top: 84%; width: 32%; }
 /* the popover screenshot sits on its own blue ground, so any shape of frame shows all of it */
 .ly-collage .ly-piece.pc-shot { background: #3d74ad; }
@@ -90,10 +90,46 @@
 .consent button { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-btn, 4px); background: #f4f4f4; color: var(--p-ink); font: inherit; font-weight: 600; cursor: pointer; }
 .consent .yes { background: var(--p-action); color: var(--p-action-ink); }
 /* the closing word fits a 320px screen */
-@media (max-width: 379px) { .close-name { font-size: 20vw; } .ly-collage .ly-piece.pc-term { font-size: 8.5px; } .tap-term pre { font-size: 9.5px; } }
+@media (max-width: 379px) { .closing .close-name { font-size: 20vw; } .closing__links .footer__col { grid-column: 1 / -1; } .ly-collage .ly-piece.pc-term { font-size: 8.5px; } .tap-term pre { font-size: 9.5px; } }
 
 /* the Ailio tools menu: each tool's icon beside its name */
 .menu-col a .tool { display: flex; align-items: center; gap: 10px; font-weight: 500; color: var(--ink); }
 .menu-col a .tool img { width: 20px; height: 20px; border-radius: 5px; flex: none; }
 .menu-col a:hover .tool, .menu-col a[aria-current="page"] .tool { color: var(--action); }
 .menu-col a:has(.tool img) > span { padding-left: 30px; }
+
+/* the design gate: Settings fills its column, cropped to the servers list */
+.wide-shot--tall { aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; }
+@media (max-width: 639px) { .wide-shot--tall { aspect-ratio: 4 / 5; } }
+
+/* how it works: the four things, and the popover drawn beside them (spans, not buttons: it is a picture) */
+.how-grid { align-items: start; }
+.how-copy { display: grid; gap: 22px; }
+.how-copy h2 { margin: 0 0 6px; }
+.how-copy .feat { gap: 6px; padding-top: 14px; }
+.pop-ground { background: #3d74ad; border-radius: var(--r-md); padding: clamp(20px, 5vw, 64px); display: grid; place-items: center; box-shadow: 0 30px 60px rgba(17,17,17,.12); }
+.pop { width: 100%; max-width: 440px; background: #f8f8fa; border-radius: 18px; box-shadow: 0 24px 48px rgba(0,0,0,.28); padding: 14px 0 0; font: 400 15px/1.3 -apple-system, "SF Pro Text", var(--font-text); color: #1d1d1f; }
+.pop__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 20px; }
+.pop__head b { font-weight: 600; color: #5f6673; } .pop__head span { color: #5f6673; }
+.pop__dag { display: inline-flex; align-items: center; gap: 9px; font-weight: 500; }
+.pop__dag em { font-style: normal; font-size: 12px; font-weight: 600; color: #b3261e; background: #f7dede; border-radius: 999px; padding: 1px 7px; }
+.pop__meta { color: #5f6673; font-variant-numeric: tabular-nums; }
+.pop__bar { margin: 2px 20px 10px; height: 5px; border-radius: 3px; background: #e4e4e8; } .pop__bar i { display: block; width: 50%; height: 100%; border-radius: 3px; background: #1f9d68; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #d23b3b; display: inline-block; flex: none; }
+.dot--ok { background: #1f9d68; } .dot--off { background: #9aa0a8; }
+.pop__fail.is-sel { background: #ececf1; }
+.pop__confirm { margin: 6px 14px 8px; padding: 12px 14px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 8px 20px rgba(0,0,0,.08); display: grid; gap: 10px; font-size: 14px; }
+.pop__btns { display: flex; gap: 8px; justify-content: flex-end; }
+.pop__btn { padding: 5px 12px; border-radius: 7px; background: #ececf1; font-weight: 500; font-size: 13px; } .pop__btn--go { background: #1a4be0; color: #fff; }
+.pop__foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; padding: 12px 20px; border-top: 1px solid #e4e4e8; color: #4a4f57; font-size: 14px; }
+.pop__foot span { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 1023px) { .how-copy, .pop-ground { grid-column: 1 / -1; } }
+@media (max-width: 639px) { .pop { font-size: 13px; } .pop__row { padding: 6px 14px; } .pop__bar { margin-inline: 14px; } .pop__foot { padding: 10px 14px; font-size: 12px; } }
+/* the hero terminal's words start on the page's split line (column 8) */
+@media (min-width: 1280px) { .ly-collage .ly-piece.pc-term { left: calc(2 * (100% + var(--gutter)) / 7 - 24px); width: calc(100% - (2 * (100% + var(--gutter)) / 7 - 24px)); } }
+/* how it works on a phone: two screens, the popover's blue ground takes what the words leave */
+@media (max-width: 639px) {
+  #how { --hm: 2; }
+  #how .how-grid { flex: 1 1 auto; grid-template-rows: auto 1fr; }
+  #how .pop-ground { align-self: stretch; }
+}
