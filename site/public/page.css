@@ -91,3 +91,9 @@
 .consent .yes { background: var(--p-action); color: var(--p-action-ink); }
 /* the closing word fits a 320px screen */
 @media (max-width: 379px) { .close-name { font-size: 20vw; } .ly-collage .ly-piece.pc-term { font-size: 8.5px; } .tap-term pre { font-size: 9.5px; } }
+
+/* the Ailio tools menu: each tool's icon beside its name */
+.menu-col a .tool { display: flex; align-items: center; gap: 10px; font-weight: 500; color: var(--ink); }
+.menu-col a .tool img { width: 20px; height: 20px; border-radius: 5px; flex: none; }
+.menu-col a:hover .tool, .menu-col a[aria-current="page"] .tool { color: var(--action); }
+.menu-col a:has(.tool img) > span { padding-left: 30px; }
