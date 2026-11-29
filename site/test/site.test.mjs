@@ -47,10 +47,9 @@ test('a reader who has consented gets Google Analytics, and one who has not gets
   assert.equal((await load({ analytics: false })).gtag, false);
 });
 
-test('our automated browsers never load it: webdriver, headless Chrome, AilioE2E/1', async () => {
-  assert.equal((await load({ webdriver: true })).gtag, false);
-  assert.equal((await load({ userAgent: 'Mozilla/5.0 HeadlessChrome/142.0' })).gtag, false);
-  assert.equal((await load({ userAgent: `${READER_UA} AilioE2E/1` })).gtag, false);
+test('the page reads no user agent or automation flag: the Worker decides for our automated browsers', async () => {
+  assert.equal((await load({ webdriver: true })).gtag, true);
+  assert.equal((await load({ userAgent: 'Mozilla/5.0 HeadlessChrome/142.0' })).gtag, true);
 });
 
 test('?bot=1 keeps it out and is remembered for later pages; only 1 counts', async () => {

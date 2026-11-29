@@ -7,13 +7,11 @@
   var BOT_KEY = 'dagpeek:bot';
   var banner = document.getElementById('consent');
 
-  // An automated browser: it says so (navigator.webdriver), its user agent is headless Chrome or
-  // our end-to-end runner's (AilioE2E/1), or the page was opened with ?bot=1, which is remembered
-  // for later pages. abuzz.earth's detectAutomated (apps/thelull/src/app/perfBeacon.ts) is the same test.
+  // A page opened with ?bot=1, which is remembered for later pages. Our own automated browsers (a headless
+  // Chrome or AilioE2E/1 user agent) are told analytics: false by the Worker's /data/consent instead, so this
+  // script reads no user agent or automation flag (owner, 2026-11-29).
   function automated() {
     try {
-      if (navigator.webdriver === true) return true;
-      if (/HeadlessChrome|AilioE2E\/1/.test(navigator.userAgent || '')) return true;
       var store = null;
       try { store = window.localStorage; } catch (e) { store = null; }
       if (new URLSearchParams(location.search).get('bot') === '1') {

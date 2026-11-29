@@ -99,3 +99,10 @@ test('the not-found page\'s classes are in site.css', () => {
   assert.match(css, /\.not-found h1 \{[^}]*font-size: 44px/);
   assert.match(css, /\.not-found p \{[^}]*margin-top: 12px/);
 });
+
+test('the consent answer tells our own automated browsers no analytics, and a reader yes', async () => {
+  const reader = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36';
+  assert.equal((await (await get('/data/consent', { 'user-agent': reader })).json()).analytics, true);
+  assert.equal((await (await get('/data/consent', { 'user-agent': 'Mozilla/5.0 HeadlessChrome/142.0' })).json()).analytics, false);
+  assert.equal((await (await get('/data/consent', { 'user-agent': `${reader} AilioE2E/1` })).json()).analytics, false);
+});
