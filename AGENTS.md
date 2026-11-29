@@ -7,7 +7,7 @@ A free tray app for Dagu, by Ailio. Tauri 2: `crates/core` (API client, progress
 - Unknown is not zero. Unreachable or refused never renders as "0 running". No ETA with fewer than 3 past successes.
 - The app's only telemetry is the daily count in crates/core/usage.rs: a random id, version and OS, never servers, DAGs or runs, and Settings turns it off. The website (dagpeek.ailio.dev) loads Google Analytics only after consent, and never in our own automated browsers (`navigator.webdriver`, a `HeadlessChrome` or `AilioE2E/1` user agent, `?bot=1` remembered).
 - Release: push a `v*` tag. `.github/workflows/release.yml` builds the unsigned Mac app and Windows installer; the cluster (infra `docs/agents/dagpeek-release.md`) signs, notarizes and publishes them, then `dmg.yml` makes the disk image. `scripts/release.sh` is the local fallback.
-- Test: `cargo test --workspace`; the site's script: `pnpm test:site`. Site deploys with `wrangler deploy` from `site/`.
+- Test: `cargo test --workspace`; the site's script: `pnpm test:site`. Site: `.github/workflows/site.yml` deploys main to production and posts a preview URL on every PR touching `site/`, so no machine needs wrangler or a Cloudflare login; `wrangler deploy` from `site/` is the local fallback.
 
 ## Fixes are never one-offs
 
