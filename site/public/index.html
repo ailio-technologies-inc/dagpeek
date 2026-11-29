@@ -1,17 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="pill" data-motion>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dagpeek: Dagu in your menu bar</title>
-<meta name="description" content="Dagpeek is a free menu bar and tray app for Mac and Windows that shows what your Dagu server is running, what's queued and what failed.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dagpeek: menu bar app for Dagu servers</title>
+<meta name="description" content="A free menu bar and tray app for Mac and Windows that shows what your Dagu server is running, what's queued and what failed.">
 <link rel="canonical" href="https://dagpeek.ailio.dev/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#eef0f3">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dagpeek">
-<meta property="og:title" content="Dagpeek: Dagu in your menu bar">
+<meta property="og:title" content="Dagpeek: menu bar app for Dagu servers">
 <meta property="og:description" content="See what your Dagu server is running, what's queued and what failed. Free, for Mac and Windows.">
 <meta property="og:url" content="https://dagpeek.ailio.dev/">
 <meta property="og:image" content="https://dagpeek.ailio.dev/og.png">
@@ -20,126 +21,351 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Dagpeek popover showing one running job and failures grouped by DAG">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Dagpeek: Dagu in your menu bar">
+<meta name="twitter:title" content="Dagpeek: menu bar app for Dagu servers">
 <meta name="twitter:description" content="See what your Dagu server is running, what's queued and what failed. Free, for Mac and Windows.">
 <meta name="twitter:image" content="https://dagpeek.ailio.dev/og.png">
 <meta name="twitter:image:alt" content="The Dagpeek popover showing one running job and failures grouped by DAG">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
 <!-- src/index.js adds softwareVersion from the updater feed. -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Dagpeek","description":"A free menu bar and tray app for Mac and Windows that shows what your Dagu server is running, what's queued and what failed.","url":"https://dagpeek.ailio.dev/","image":"https://dagpeek.ailio.dev/og.png","operatingSystem":"macOS, Windows","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"downloadUrl":["https://github.com/ailio-technologies-inc/dagpeek/releases/latest/download/Dagpeek-mac.dmg","https://github.com/ailio-technologies-inc/dagpeek/releases/latest/download/Dagpeek-windows-setup.exe"],"license":"https://opensource.org/licenses/MIT","publisher":{"@type":"Organization","@id":"https://ailio.ca/#organization","name":"Ailio Technologies Inc.","url":"https://ailio.ca/","address":{"@type":"PostalAddress","addressLocality":"Victoria","addressRegion":"BC","addressCountry":"CA"},"sameAs":["https://clinicly.ca/","https://tailfuse.com/","https://dagpeek.ailio.dev/","https://heytownhall.com/","https://daycarenearyou.ca/","https://careinyourlanguage.ca/","https://crenel.ca/","https://hunch.money/","https://framethat.art/","https://abuzz.earth/","https://github.com/ailio-technologies-inc"]}}
 </script>
-<link rel="stylesheet" href="/site.css">
-<script src="/site.js" defer></script>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/palette.css">
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="assets/moments/word-highlight/moment.css">
+<link rel="stylesheet" href="page.css">
+<script src="assets/enter.js"></script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script src="assets/moments-guard.js"></script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<script src="site.js" defer></script>
 </head>
 <body>
-<div class="page">
+<!-- type: software (site-kind software)
+     deal: hero centred, nav nav-centre (no photographs, so nav-cards is dealt again), footer footer-dark, close close-type, rhythm dark-band, buttons pill, mark: the app's own icon, grounds none, effect none
+     palette cool-grey-cobalt, pairing urbanist, radius sharp
+     moments: word-highlight in #offline -->
 
-<header class="top">
-  <a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30"><span>Dagpeek</span></a>
-  <a href="https://github.com/ailio-technologies-inc/dagpeek">GitHub</a>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img class="dp-logo" src="/icon.png" alt="" width="28" height="28">Dagpeek</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#features">Features</a></div>
+      <div class="nav__item"><a class="nav__link" href="#servers">Servers</a></div>
+      <div class="nav__item"><a class="nav__link" href="#terminal">Terminal</a></div>
+      <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://github.com/ailio-technologies-inc/dagpeek">GitHub</a>
+      <a class="btn btn--primary" href="https://github.com/ailio-technologies-inc/dagpeek/releases/latest/download/Dagpeek-mac.dmg">Download for Mac</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
 </header>
 
-<main>
-  <h1>Dagu in your menu bar.</h1>
-  <p class="lede">Dagpeek shows what your Dagu server is running, what's queued and what failed, without opening the web UI.</p>
-  <div class="get">
-    <div class="dl">
-      <a class="button" href="https://github.com/ailio-technologies-inc/dagpeek/releases/latest/download/Dagpeek-mac.dmg">Download for Mac</a>
-      <p>macOS 13 or later.</p>
-    </div>
-    <div class="dl win">
-      <a class="button alt" href="https://github.com/ailio-technologies-inc/dagpeek/releases/latest/download/Dagpeek-windows-setup.exe">Download for Windows</a>
-      <p id="smartscreen">Windows 10 or 11. The installer isn't signed yet, so SmartScreen may say the publisher is unknown. Choose More info, then Run anyway.</p>
-    </div>
-  </div>
-  <p class="release">Free and open source. <span data-release></span><a href="https://github.com/ailio-technologies-inc/dagpeek/releases">Release notes on GitHub</a></p>
-
-  <div class="shot" role="img" aria-label="The Dagpeek popover open under the menu bar, showing one running job and failures grouped by DAG, next to a terminal running dagpeek status">
-    <div class="bar-top">
-      <b>Terminal</b>
-      <span class="tray">
-        <span class="status"><svg width="15" height="15" viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="3.2" aria-hidden="true"><circle cx="11" cy="11" r="8" opacity=".35"/><circle cx="11" cy="11" r="8" pathLength="100" stroke-dasharray="58 100" transform="rotate(-90 11 11)"/><circle cx="17.5" cy="4.5" r="5.5" fill="#648fbd" stroke="none"/><circle cx="17.5" cy="4.5" r="3.5" fill="#fff" stroke="none"/></svg>5</span>
-        <span class="clock">Sun 2:19 PM</span>
-      </span>
-    </div>
-    <div class="desk">
-      <div class="term" aria-hidden="true">
-        <div class="term-bar"><i></i><i></i><i></i></div>
-        <pre><span class="prompt">$</span> dagpeek status
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#questions"><span>Free and open source</span><span class="muted">Read the questions</span></a>
+        <h1 id="hero-h"><span class="ly-mark dp-icon" aria-hidden="true"></span> Menu bar app for Dagu servers</h1>
+        <p class="hero__lead">See what's running, what's queued and what failed since you last looked, with how far each run has got. Free for macOS 13 or later and Windows 10 or 11.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://github.com/ailio-technologies-inc/dagpeek/releases/latest/download/Dagpeek-mac.dmg">Download for Mac</a>
+          <a class="btn btn--secondary" href="https://github.com/ailio-technologies-inc/dagpeek/releases/latest/download/Dagpeek-windows-setup.exe">Download for Windows</a>
+        </div>
+      </div>
+      <div class="hero__window" role="img" aria-label="The Dagpeek popover open under the menu bar, showing one running job and failures grouped by DAG, next to a terminal running dagpeek status">
+        <div class="ly-piece dp-desk" aria-hidden="true">
+          <div class="dp-bar">
+            <b>Terminal</b>
+            <span class="dp-tray">
+              <span class="dp-status"><svg width="15" height="15" viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="3.2" aria-hidden="true"><circle cx="11" cy="11" r="8" opacity=".35"/><circle cx="11" cy="11" r="8" pathLength="100" stroke-dasharray="58 100" transform="rotate(-90 11 11)"/><circle cx="17.5" cy="4.5" r="5.5" fill="#648fbd" stroke="none"/><circle cx="17.5" cy="4.5" r="3.5" fill="#fff" stroke="none"/></svg>5</span>
+              <span class="dp-clock">Sun 2:19 PM</span>
+            </span>
+          </div>
+          <div class="dp-scene">
+            <div class="dp-term">
+              <div class="dp-term__bar"><i></i><i></i><i></i></div>
+              <pre><span class="dp-prompt">$</span> dagpeek status
 1 running, 0 queued, 13 failed in the last day
   deploy-web: 3 of 6 steps, on test, about 330s left
-<span class="prompt">$</span> <span class="cursor"></span></pre>
-      </div>
-      <div class="pop">
-        <div class="pop-body">
-          <div>
-            <div class="head"><span>Running</span><span class="plain">1</span></div>
-            <div class="card">
-              <div class="line"><span class="name">deploy-web</span><span class="meta">6m 24s</span></div>
-              <div class="track"><i></i></div>
-              <div class="line small"><span>test</span><span>3 of 6, about 5m 30s left</span></div>
+<span class="dp-prompt">$</span> <span class="dp-cursor"></span></pre>
+            </div>
+            <div class="dp-pop">
+              <div class="dp-pop__body">
+                <div>
+                  <div class="dp-head"><span>Running</span><span class="dp-plain">1</span></div>
+                  <div class="dp-run">
+                    <div class="dp-line"><span class="dp-name">deploy-web</span><span class="dp-meta">6m 24s</span></div>
+                    <div class="dp-track"><i></i></div>
+                    <div class="dp-line dp-small"><span>test</span><span>3 of 6, about 5m 30s left</span></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="dp-head"><span>Failed</span><span class="dp-plain">Dismiss all</span></div>
+                  <div class="dp-fail"><i></i><span class="dp-name">nightly-backup</span><b>6</b><span class="dp-meta">14m ago</span></div>
+                </div>
+              </div>
             </div>
           </div>
-          <div>
-            <div class="head"><span>Failed</span><span class="plain">Dismiss all</span></div>
-            <div class="fail"><i></i><span class="name">nightly-backup</span><b>6</b><span class="meta">14m ago</span></div>
-            <div class="fail"><i></i><span class="name">sync-invoices</span><b>3</b><span class="meta">27m ago</span></div>
-            <div class="fail"><i></i><span class="name">load-warehouse</span><span class="meta">47m ago</span></div>
-            <div class="fail"><i></i><span class="name">weekly-summary</span><span class="meta">1h ago</span></div>
-            <div class="fail"><i></i><span class="name">rotate-logs</span><b>2</b><span class="meta">3h ago</span></div>
-          </div>
         </div>
-        <div class="pop-foot"><i></i>Production</div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section g2" id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="features-h">What the menu bar tells you. <span class="muted">Progress, failures, hidden DAGs and actions.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Shows each Dagu run's progress</h3>
+            <p>Step counts, the current step and the time left, based on that DAG's recent runs. With fewer than three past successes it shows no estimate.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit fit--run">
+                <div class="ui ui-panel dp-card dp-card--run">
+                  <div class="dp-line"><span class="dp-name">deploy-web</span><span class="dp-meta">6m 24s</span></div>
+                  <div class="dp-track"><i></i></div>
+                  <div class="dp-line dp-small"><span>test</span><span>3 of 6, about 5m 30s left</span></div>
+                  <div class="dp-line dp-small dp-gap"><span>sync-invoices</span><span>2 of 4, no estimate yet</span></div>
+                  <div class="dp-track dp-track--short"><i></i></div>
+                  <div class="dp-line dp-small dp-gap"><span>load-warehouse</span><span>1 of 5, about 12m left</span></div>
+                  <div class="dp-track dp-track--short"><i></i></div>
+                  <div class="dp-line dp-small dp-gap"><span>export-reports</span><span>queued</span></div>
+                  <div class="dp-line dp-small dp-gap"><span>prune-images</span><span>1 of 3, no estimate yet</span></div>
+                  <div class="dp-track dp-track--short"><i></i></div>
+                  <div class="dp-line dp-small dp-gap"><span>rotate-logs</span><span>queued</span></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>Groups failed Dagu runs by DAG</h3>
+            <p>A job that fails every 15 minutes is one line with a count. It stays there until you dismiss it.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit fit--list">
+                <div class="ui ui-panel dp-card dp-card--fails">
+                  <div class="dp-head"><span>Failed</span><span class="dp-plain">Dismiss all</span></div>
+                  <div class="dp-fail"><i></i><span class="dp-name">nightly-backup</span><b>6</b><span class="dp-meta">14m ago</span></div>
+                  <div class="dp-fail"><i></i><span class="dp-name">sync-invoices</span><b>3</b><span class="dp-meta">27m ago</span></div>
+                  <div class="dp-fail"><i></i><span class="dp-name">load-warehouse</span><span class="dp-meta">47m ago</span></div>
+                  <div class="dp-fail"><i></i><span class="dp-name">weekly-summary</span><span class="dp-meta">1h ago</span></div>
+                  <div class="dp-fail"><i></i><span class="dp-name">rotate-logs</span><b>2</b><span class="dp-meta">3h ago</span></div>
+                  <div class="dp-fail"><i></i><span class="dp-name">export-reports</span><span class="dp-meta">5h ago</span></div>
+                  <div class="dp-fail"><i></i><span class="dp-name">prune-images</span><b>4</b><span class="dp-meta">8h ago</span></div>
+                  <div class="dp-fail"><i></i><span class="dp-name">refresh-cache</span><span class="dp-meta">9h ago</span></div>
+                  <div class="dp-fail"><i></i><span class="dp-name">send-digest</span><b>2</b><span class="dp-meta">11h ago</span></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Hides DAGs from the menu bar</h3>
+          <p>Hide a DAG by name or tag and it stops notifying you too. Choose what the menu bar shows, from the icon alone to a full summary.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-right fit--toggles">
+              <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                <div class="ui-head">
+                  <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3C4.6 3 2.4 5.6 1.5 8c.9 2.4 3.1 5 6.5 5s5.6-2.6 6.5-5C13.6 5.6 11.4 3 8 3z"/><circle cx="8" cy="8" r="2"/></svg>
+                  <div class="ui-title">Hidden from Dagpeek</div>
+                  <span class="ui-spacer"></span>
+                  <div class="ui-meta" data-tg-count>2 of 4 on</div>
+                </div>
+                <ul class="ui-toggles__list">
+                  <li class="ui-tg">
+                    <span class="ui-tg__text"><span class="ui-tg__label">rotate-logs</span><span class="ui-tg__sub">By name, no failures shown</span></span>
+                    <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Hide rotate-logs"><i></i></button>
+                  </li>
+                  <li class="ui-tg">
+                    <span class="ui-tg__text"><span class="ui-tg__label">Tag: staging</span><span class="ui-tg__sub">Every DAG with the tag</span></span>
+                    <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Hide the staging tag"><i></i></button>
+                  </li>
+                  <li class="ui-tg">
+                    <span class="ui-tg__text"><span class="ui-tg__label">weekly-summary</span><span class="ui-tg__sub">Shown, notifies on failure</span></span>
+                    <button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Hide weekly-summary"><i></i></button>
+                  </li>
+                  <li class="ui-tg">
+                    <span class="ui-tg__text"><span class="ui-tg__label">Tag: nightly</span><span class="ui-tg__sub">Shown</span></span>
+                    <button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Hide the nightly tag"><i></i></button>
+                  </li>
+                  <li class="ui-tg">
+                    <span class="ui-tg__text"><span class="ui-tg__label">prune-images</span><span class="ui-tg__sub">Shown, notifies on failure</span></span>
+                    <button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Hide prune-images"><i></i></button>
+                  </li>
+                  <li class="ui-tg">
+                    <span class="ui-tg__text"><span class="ui-tg__label">Tag: reports</span><span class="ui-tg__sub">Shown</span></span>
+                    <button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Hide the reports tag"><i></i></button>
+                  </li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Stops and retries Dagu runs</h3>
+          <p>Each action asks you to confirm first. Turn actions off in Settings and Dagpeek stops offering them.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit fit--confirm">
+              <div class="ui ui-panel dp-card dp-card--confirm">
+                <div class="dp-head"><span>deploy-web, running</span><span class="dp-plain">3 of 6</span></div>
+                <div class="dp-act dp-act--on"><span class="dp-name">Stop run</span><span class="dp-meta">Asks first</span></div>
+                <div class="dp-act"><span class="dp-name">Open in Dagu</span><span class="dp-meta">Opens the run</span></div>
+                <div class="dp-head dp-gap"><span>nightly-backup, failed</span><span class="dp-plain">6 runs</span></div>
+                <div class="dp-act"><span class="dp-name">Retry run</span><span class="dp-meta">Asks first</span></div>
+                <div class="dp-act"><span class="dp-name">Dismiss</span><span class="dp-meta">Clears the line</span></div>
+                <div class="dp-head dp-gap"><span>export-reports, queued</span><span class="dp-plain">4 waiting</span></div>
+                <div class="dp-act"><span class="dp-name">Dequeue run</span><span class="dp-meta">Asks first</span></div>
+                <div class="dp-head dp-gap"><span>sync-invoices, failed</span><span class="dp-plain">3 runs</span></div>
+                <div class="dp-act"><span class="dp-name">Retry run</span><span class="dp-meta">Asks first</span></div>
+                <div class="dp-act"><span class="dp-name">Dismiss</span><span class="dp-meta">Clears the line</span></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="features">
-    <section>
-      <h2>How far each run has got</h2>
-      <p>Step counts, the current step, and time left based on that DAG's recent runs. If there isn't enough history for a fair estimate, it doesn't show one.</p>
-    </section>
-    <section>
-      <h2>Failures grouped by DAG</h2>
-      <p>A job that fails every 15 minutes is one line, with a count. It stays there until you dismiss it.</p>
-    </section>
-    <section>
-      <h2>Hide what you don't need</h2>
-      <p>Hide DAGs by name or tag, and they stop notifying you too. Choose what the menu bar shows, from just the icon to a full summary.</p>
-    </section>
-    <section>
-      <h2>Clear when it's disconnected</h2>
-      <p>If it can't reach your server, the icon changes and Dagpeek tells you. It won't show zero runs.</p>
-    </section>
-    <section>
-      <h2>Private</h2>
-      <p>The app only talks to your servers, its update feed and an anonymous daily usage count you can turn off in Settings. Nothing about your servers or runs is included. Passwords and tokens stay in your system's credential store.</p>
-    </section>
-    <section>
-      <h2>Act on runs</h2>
-      <p>Stop, retry or dequeue a run from the popover, or jump straight to a run or step in Dagu.</p>
-    </section>
-    <section>
-      <h2>Every server in one place</h2>
-      <p>Switch between Dagu servers, or show all of them together.</p>
-    </section>
-    <section>
-      <h2>A command too</h2>
-      <p><code>dagpeek status</code>, <code>runs</code> and <code>watch</code> use the same servers as the app.</p>
-    </section>
-  </div>
+  <section class="section statement" id="offline" data-moment="word-highlight" aria-label="When a server is unreachable">
+    <div class="wrap">
+      <p class="mo-wh__text">Unknown is never zero. When Dagpeek can't reach your server, the icon changes and it says so. It never shows <strong>0 running</strong> for a server it can't see.</p>
+    </div>
+  </section>
 
-  <h2 class="install" id="install">Install with Homebrew</h2>
-  <pre><code>brew install --cask ailio-technologies-inc/tap/dagpeek</code></pre>
+  <section class="section" id="servers" aria-labelledby="servers-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="servers-h">Watches every Dagu server you run</h2>
+          <p class="t-lead">Add one Dagu server or several. Switch between them, or show all of them together in the same popover.</p>
+          <p>If a server needs a sign-in, Dagpeek keeps the password or token in your system's credential store, never in a file.</p>
+        </div>
+        <div class="frame frame--split frame--lit span-6 start-7">
+          <div class="stage stage--fade-b"><div class="at-rise fit fit--servers">
+            <div class="ui ui-panel dp-card dp-card--servers">
+              <div class="dp-head"><span>Servers</span><span class="dp-plain">Show all</span></div>
+              <div class="dp-srv"><i class="dp-dot dp-dot--ok"></i><span class="dp-name">Production</span><span class="dp-meta">1 running, 5 failed</span></div>
+              <div class="dp-srv"><i class="dp-dot dp-dot--ok"></i><span class="dp-name">Staging</span><span class="dp-meta">0 running, 0 failed</span></div>
+              <div class="dp-srv"><i class="dp-dot dp-dot--ok"></i><span class="dp-name">Home lab</span><span class="dp-meta">2 running, 1 failed</span></div>
+              <div class="dp-srv"><i class="dp-dot dp-dot--off"></i><span class="dp-name">CI runner</span><span class="dp-meta">Can't reach it</span></div>
+              <div class="dp-srv"><i class="dp-dot dp-dot--ok"></i><span class="dp-name">Backups</span><span class="dp-meta">0 running, 2 failed</span></div>
+              <div class="dp-srv"><i class="dp-dot dp-dot--ok"></i><span class="dp-name">Data team</span><span class="dp-meta">3 running, 0 failed</span></div>
+              <div class="dp-srv"><i class="dp-dot dp-dot--ok"></i><span class="dp-name">Billing</span><span class="dp-meta">0 running, 1 failed</span></div>
+              <div class="dp-srv"><i class="dp-dot dp-dot--ok"></i><span class="dp-name">Analytics</span><span class="dp-meta">1 running, 0 failed</span></div>
+              <div class="dp-srv"><i class="dp-dot dp-dot--ok"></i><span class="dp-name">Edge workers</span><span class="dp-meta">0 running, 0 failed</span></div>
+              <div class="dp-srv"><i class="dp-dot dp-dot--ok"></i><span class="dp-name">Archive</span><span class="dp-meta">0 running, 3 failed</span></div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="terminal" aria-labelledby="terminal-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="terminal-h">A command line for your Dagu servers</h2>
+          <p class="t-lead">The app installs <code>dagpeek</code>, which reads the same servers you added to the app.</p>
+          <ul class="dp-cmds">
+            <li><code>dagpeek status</code><span>What is running, queued and failed</span></li>
+            <li><code>dagpeek runs</code><span>Recent runs, newest first</span></li>
+            <li><code>dagpeek watch &lt;dag&gt;</code><span>Follow one DAG step by step</span></li>
+          </ul>
+          <p><a class="link" href="#questions">Install with Homebrew</a></p>
+        </div>
+        <div class="frame frame--split frame--lit span-6 start-7">
+          <div class="stage"><div class="at-rise fit fit--term" data-ui-loop>
+            <div class="ui ui-panel ui-term" data-ui="terminal-run">
+              <div class="ui-term__head">
+                <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="ui-term__title">dagpeek</span>
+                <span class="ui-meta">zsh</span>
+                <span class="ui-spacer"></span>
+              </div>
+              <div class="ui-term__screen" data-term-screen>
+                <div class="ui-term__track" data-term-track>
+                  <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>dagpeek watch deploy-web</span></div>
+                  <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar"><i></i></span><span class="ui-term__count" data-term-count>3 of 6 steps</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">checkout</span><span class="ui-term__n">git</span><span class="ui-term__t">4s</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">install</span><span class="ui-term__n">pnpm</span><span class="ui-term__t">38s</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">build</span><span class="ui-term__n">vite</span><span class="ui-term__t">1m 12s</span></div>
+                  <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                  <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Now</span><span class="ui-term__val">test</span><span class="ui-term__dim">step 4</span></div>
+                  <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Left</span><span class="ui-term__val">5m 30s</span></div>
+                  <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Watching</b><span class="ui-term__dim">deploy-web</span></div>
+                  <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="questions" aria-labelledby="questions-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="questions-h">Questions</h2>
+          
+          <div class="ic-grid ic-grid--mosaic">
+            <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-40 ic-ink" src="assets/icons/apple.svg" alt="" width="33" height="40"></span><div><div class="ic-cell__name">macOS 13 or later</div><div class="ic-cell__meta"><code>brew install --cask ailio-technologies-inc/tap/dagpeek</code></div></div></div>
+            <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/windows.svg" alt="" width="40" height="40"></span><div><div class="ic-cell__name">Windows 10 or 11</div><div class="ic-cell__meta"><a href="https://github.com/ailio-technologies-inc/dagpeek/releases/latest/download/Dagpeek-windows-setup.exe">Download for Windows</a></div></div></div>
+          </div>
+          <p><a class="link" href="https://github.com/ailio-technologies-inc/dagpeek">Read the source on GitHub</a></p>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>What does the app cost?</h3><p>Nothing. It is free, MIT licensed and has no account.</p></div>
+          <div class="faq__item"><h3>What does the app send out?</h3><p>Your servers, its update feed and one anonymous count a day: a random install id, the app version and the OS. Never your servers, DAGs or runs. Settings turns the count off.</p></div>
+          <div class="faq__item"><h3>Where do Dagu passwords go?</h3><p>Into your system's credential store, the Keychain on a Mac.</p></div>
+          <div class="faq__item"><h3>Why does Windows warn about the app?</h3><p>The installer is unsigned for now. Choose More info, then Run anyway.</p></div>
+          <div class="faq__item"><h3>Is the app part of Dagu?</h3><p>No. Dagpeek is an independent app by Ailio, made for Dagu.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <p><a href="/terms">Terms</a>. <a href="/privacy">Privacy</a>. MIT licensed. Made by <a href="https://ailio.ca/">Ailio Technologies Inc.</a> in Victoria, BC. An independent app for <a href="https://dagu.sh">Dagu</a>, not affiliated with the Dagu project.</p>
-  <p>Also by Ailio: <a href="https://tailfuse.com">Tailfuse</a>, several Tailscale tailnets at once. <a href="https://ailio.ca/">More from Ailio</a></p>
-  <p>This website uses Google Analytics. <button type="button" class="link-button" id="cookie-choices">Change your choice</button></p>
+<footer class="footer closing footer--dark ground-inverse" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Put Dagu in your menu bar</h2><p class="t-small muted">Free and MIT licensed. <span data-release></span></p></div>
+      <a class="btn btn--primary btn--xl" href="https://github.com/ailio-technologies-inc/dagpeek/releases/latest/download/Dagpeek-mac.dmg">Download for Mac<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-5"><a class="footer__mark" href="#top"><img class="dp-logo" src="/icon.png" alt="" width="40" height="40">Dagpeek</a></div>
+        <div class="span-2 start-7 footer__col"><h3>Dagpeek</h3><ul><li><a href="#features">Features</a></li><li><a href="#servers">Servers</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#questions">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Project</h3><ul><li><a href="https://github.com/ailio-technologies-inc/dagpeek">Source on GitHub</a></li><li><a href="https://github.com/ailio-technologies-inc/dagpeek/releases">Release notes</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Also by Ailio</h3><ul><li><a href="https://tailfuse.com">Tailfuse</a></li><li><a href="https://ailio.ca/">Ailio</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 Ailio Technologies Inc., Victoria, BC</span><span><a href="/privacy">Privacy</a> &nbsp; <a href="/terms">Terms</a></span></div>
+      <p class="dp-fine">Dagpeek has no affiliation with the <a href="https://dagu.sh">Dagu</a> project. This website uses Google Analytics. <button type="button" class="link-button" id="cookie-choices">Change your choice</button></p>
+    </div>
+  </div>
 </footer>
 
-</div>
 <div class="consent" id="consent" role="region" aria-label="Analytics choice" hidden>
   <p>This website uses cookies to ensure you get the best experience on our website.</p>
   <div class="choices">
@@ -147,5 +373,13 @@
     <button type="button" class="yes" data-choice="granted">Allow</button>
   </div>
 </div>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="https://github.com/ailio-technologies-inc/dagpeek/releases/latest/download/Dagpeek-mac.dmg">Download for Mac</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>
