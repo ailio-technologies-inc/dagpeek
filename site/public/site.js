@@ -68,7 +68,7 @@
   });
 
   document.addEventListener('click', function (event) {
-    var link = event.target.closest && event.target.closest('a.button');
+    var link = event.target.closest && event.target.closest('a.btn');
     if (link && window.gtag) window.gtag('event', 'download_click');
   });
 
