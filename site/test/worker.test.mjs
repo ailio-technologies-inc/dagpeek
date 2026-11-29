@@ -25,12 +25,12 @@ const ASSETS = {
 const at = (host, path, init = {}) => worker.fetch(new Request(`https://${host}${path}`, init), { ASSETS });
 const get = (path, headers = {}) => at('dagpeek.ailio.dev', path, { headers });
 
-test('dagpeek.com and www send pages to dagpeek.ailio.dev with a 302, keeping the path and query', async () => {
+test('dagpeek.com and www send pages to dagpeek.ailio.dev with a 301, keeping the path and query', async () => {
   for (const host of ['dagpeek.com', 'www.dagpeek.com']) {
     for (const method of ['GET', 'HEAD']) {
       for (const path of ['/', '/terms', '/privacy?utm_source=x&bot=1', '/og.png', '/sitemap.xml', '/no-such-page']) {
         const response = await at(host, path, { method });
-        assert.equal(response.status, 302, `${method} ${host}${path}`);
+        assert.equal(response.status, 301, `${method} ${host}${path}`);
         assert.equal(response.headers.get('location'), `https://dagpeek.ailio.dev${path}`);
       }
     }
@@ -39,7 +39,7 @@ test('dagpeek.com and www send pages to dagpeek.ailio.dev with a 302, keeping th
 
 test('machine paths keep answering on dagpeek.com, and www still sends them to dagpeek.com', async () => {
   for (const path of ['/data/consent', '/robots.txt', '/.well-known/security.txt']) {
-    assert.notEqual((await at('dagpeek.com', path)).status, 302, path);
+    assert.notEqual((await at('dagpeek.com', path)).status, 301, path);
     const www = await at('www.dagpeek.com', path);
     assert.equal(www.status, 301);
     assert.equal(www.headers.get('location'), `https://dagpeek.com${path}`);

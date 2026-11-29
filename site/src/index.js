@@ -111,7 +111,7 @@ async function notFoundPage(request, env) {
 }
 
 // The site lives at dagpeek.ailio.dev (every Ailio open-source project is <project>.ailio.dev).
-// dagpeek.com and www send readers there with a 302 for now (a 301 can come once it has settled),
+// dagpeek.com and www send readers there with a 301 (permanent since 2026-11-29, so search engines move the pages),
 // except the paths machines ask for, which keep answering on dagpeek.com unchanged.
 export const SITE = 'https://dagpeek.ailio.dev';
 const OLD_HOSTS = new Set(['dagpeek.com', 'www.dagpeek.com']);
@@ -122,7 +122,7 @@ export default {
   fetch(request, env) {
     const url = new URL(request.url);
     if (OLD_HOSTS.has(url.hostname) && (request.method === 'GET' || request.method === 'HEAD') && !isMachinePath(url.pathname)) {
-      return Response.redirect(`${SITE}${url.pathname}${url.search}`, 302);
+      return Response.redirect(`${SITE}${url.pathname}${url.search}`, 301);
     }
     if (url.hostname === 'www.dagpeek.com') {
       url.hostname = 'dagpeek.com';
