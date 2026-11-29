@@ -106,5 +106,8 @@
 @media (max-width: 1023px) { .btn--xl { height: var(--btn-h); } }
 .span-5 .ic-grid { grid-template-columns: minmax(0, 1fr); }
 .ic-cell__meta a { display: inline-flex; align-items: center; min-height: 44px; }
-#servers .frame--split, #terminal .frame--split { aspect-ratio: 5 / 4; height: auto; }
+#servers .frame--split, #terminal .frame--split { aspect-ratio: 4 / 3; height: auto; }
 @media (max-width: 639px) { #servers .frame--split, #terminal .frame--split { aspect-ratio: 1; } }
+
+/* the four feature cards: every text block takes the same height so the panels start on one line */
+@media (min-width: 640px) { #features .card > p { min-height: 72px; } }
