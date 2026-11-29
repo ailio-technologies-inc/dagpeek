@@ -25,12 +25,11 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://dagpeek.ailio.dev/">
+<link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://dagpeek.ailio.dev/#app","name":"Dagpeek","url":"https://dagpeek.ailio.dev/","description":"A free menu bar and tray app for Mac and Windows that shows what your Dagu server is running, what's queued and what failed.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows","license":"https://opensource.org/licenses/MIT","image":"https://dagpeek.ailio.dev/share.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://ailio.ca/#organization"},"isPartOf":{"@id":"https://ailio.dev/#website"},"sameAs":["https://github.com/ailio-technologies-inc/dagpeek"],"downloadUrl":["https://github.com/ailio-technologies-inc/dagpeek/releases/latest/download/Dagpeek-mac.dmg","https://github.com/ailio-technologies-inc/dagpeek/releases/latest/download/Dagpeek-windows-setup.exe"]},{"@type":"SoftwareSourceCode","name":"Dagpeek","codeRepository":"https://github.com/ailio-technologies-inc/dagpeek","programmingLanguage":["Rust","TypeScript"],"license":"https://opensource.org/licenses/MIT","targetProduct":{"@id":"https://dagpeek.ailio.dev/#app"},"author":{"@id":"https://ailio.ca/#organization"}},{"@type":"Organization","@id":"https://ailio.ca/#organization","name":"Ailio Technologies Inc.","url":"https://ailio.ca/","sameAs":["https://github.com/ailio-technologies-inc"]}]}</script>
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <!-- src/index.js adds softwareVersion from the updater feed. -->
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Dagpeek","description":"A free menu bar and tray app for Mac and Windows that shows what your Dagu server is running, what's queued and what failed.","url":"https://dagpeek.ailio.dev/","image":"https://dagpeek.ailio.dev/share.jpg","operatingSystem":"macOS, Windows","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"downloadUrl":["https://github.com/ailio-technologies-inc/dagpeek/releases/latest/download/Dagpeek-mac.dmg","https://github.com/ailio-technologies-inc/dagpeek/releases/latest/download/Dagpeek-windows-setup.exe"],"license":"https://opensource.org/licenses/MIT","publisher":{"@type":"Organization","@id":"https://ailio.ca/#organization","name":"Ailio Technologies Inc.","url":"https://ailio.ca/","address":{"@type":"PostalAddress","addressLocality":"Victoria","addressRegion":"BC","addressCountry":"CA"},"sameAs":["https://clinicly.ca/","https://tailfuse.com/","https://dagpeek.ailio.dev/","https://heytownhall.com/","https://daycarenearyou.ca/","https://careinyourlanguage.ca/","https://crenel.ca/","https://hunch.money/","https://framethat.art/","https://abuzz.earth/","https://github.com/ailio-technologies-inc"]}}
-</script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
@@ -43,6 +42,7 @@
 <link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script src="site.js" defer></script>
+<link rel="stylesheet" href="setup.css">
 </head>
 <body>
 <header class="nav">
@@ -92,7 +92,9 @@
       <div class="span-4 hero-copy">
         <h1 id="hero-h"><span class="hl">Dagu runs</span> in your menu bar</h1>
         <p class="hero__lead">See what your Dagu server is running, what's queued and what failed since you last looked. Free for Mac and Windows, with no account.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#install">Install Dagpeek<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+        <div class="btn-row"><a class="btn btn--primary" href="#install">Install Dagpeek<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><div class="setup-split" id="setup-split"><button class="btn btn--secondary setup-split__main" type="button" id="ai-setup" aria-describedby="ai-setup-note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Set up with AI</span></button><button class="btn btn--secondary setup-split__toggle" type="button" id="setup-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="setup-menu" aria-label="More ways to set up"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="setup-split__menu" id="setup-menu" role="menu" hidden><button type="button" role="menuitem" data-setup="ai"><strong>Set up with AI</strong><span>Copy a prompt for Claude, ChatGPT or Cursor</span></button><a role="menuitem" href="#install"><strong>Set up manually</strong><span>Download for Mac or Windows and add your server</span></a><button type="button" role="menuitem" data-copy="brew install --cask ailio-technologies-inc/tap/dagpeek" data-done="Homebrew command copied. Paste it into Terminal."><strong>Copy the Homebrew command</strong><span><code>brew install --cask ailio-technologies-inc/tap/dagpeek</code></span></button></div></div></div>
+        <p class="hero__note" id="ai-setup-note" role="status">Copies a setup prompt for Claude, ChatGPT or Cursor.</p>
+        <textarea class="ai-prompt" id="ai-prompt" readonly hidden aria-label="Dagpeek setup prompt">Fetch and follow the instructions to set me up with Dagpeek from https://dagpeek.ailio.dev/llms.txt</textarea>
       </div>
       <div class="ly-collage span-7 start-6" role="img" aria-label="The Dagpeek popover with one running job and failures grouped by DAG, a terminal running dagpeek status and dagpeek watch, and the Dagpeek badge">
         <div class="ly-collage__set is-on">
@@ -232,6 +234,7 @@
 </div>
 
 <script type="module" src="assets/system.js"></script>
+<script type="module" src="setup.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 </body>
