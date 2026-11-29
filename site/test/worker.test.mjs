@@ -22,7 +22,51 @@ const ASSETS = {
   },
 };
 
-const get = (path, headers = {}) => worker.fetch(new Request(`https://dagpeek.com${path}`, { headers }), { ASSETS });
+const at = (host, path, init = {}) => worker.fetch(new Request(`https://${host}${path}`, init), { ASSETS });
+const get = (path, headers = {}) => at('dagpeek.ailio.dev', path, { headers });
+
+test('dagpeek.com and www send pages to dagpeek.ailio.dev with a 302, keeping the path and query', async () => {
+  for (const host of ['dagpeek.com', 'www.dagpeek.com']) {
+    for (const method of ['GET', 'HEAD']) {
+      for (const path of ['/', '/terms', '/privacy?utm_source=x&bot=1', '/og.png', '/sitemap.xml', '/no-such-page']) {
+        const response = await at(host, path, { method });
+        assert.equal(response.status, 302, `${method} ${host}${path}`);
+        assert.equal(response.headers.get('location'), `https://dagpeek.ailio.dev${path}`);
+      }
+    }
+  }
+});
+
+test('machine paths keep answering on dagpeek.com, and www still sends them to dagpeek.com', async () => {
+  for (const path of ['/data/consent', '/robots.txt', '/.well-known/security.txt']) {
+    assert.notEqual((await at('dagpeek.com', path)).status, 302, path);
+    const www = await at('www.dagpeek.com', path);
+    assert.equal(www.status, 301);
+    assert.equal(www.headers.get('location'), `https://dagpeek.com${path}`);
+  }
+  const consent = await at('dagpeek.com', '/data/consent');
+  assert.equal(consent.status, 200);
+  assert.equal((await consent.json()).consent, 'pending');
+  const post = await at('dagpeek.com', '/data/consent', { method: 'POST', body: '{"choice":"denied"}' });
+  assert.equal(post.status, 200);
+  assert.match(post.headers.get('set-cookie'), /dagpeek_consent=denied/);
+});
+
+test('dagpeek.ailio.dev serves the pages itself', async () => {
+  const before = ASSETS.requests.length;
+  const terms = await get('/terms');
+  assert.equal(terms.status, 404); // the stub knows only the not-found page; what matters is no redirect
+  assert.equal(ASSETS.requests.length, before + 1);
+  assert.equal(new URL(ASSETS.requests.at(-1).url).pathname, '/terms');
+});
+
+test('the pages, sitemap and robots.txt name dagpeek.ailio.dev, never dagpeek.com', () => {
+  for (const name of ['index.html', 'terms.html', 'privacy.html', 'sitemap.xml', 'robots.txt', 'llms.txt']) {
+    const text = readFileSync(new URL(name, PUBLIC), 'utf8');
+    assert.doesNotMatch(text, /https:\/\/(www\.)?dagpeek\.com/, name);
+  }
+  assert.match(readFileSync(new URL('robots.txt', PUBLIC), 'utf8'), /^Sitemap: https:\/\/dagpeek\.ailio\.dev\/sitemap\.xml$/m);
+});
 
 test('/404 by name answers 404 with the not-found page, like an unknown path', async () => {
   const named = await get('/404');
